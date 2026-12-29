@@ -176,3 +176,14 @@ scrape_configs:
         - '{job="Willow", __name__=~".*substrate_rpc_calls_sta.*"}'
     static_configs:
       - targets: ['polkadot-metrics.willow.tech']
+  # RubyNodes
+  - job_name: "rubynodes"
+    scrape_interval: 15s
+    honor_labels: true
+    metrics_path: "/federate"
+    scheme: https
+    params:
+      "match[]":
+        - '{job="rubynodes", __name__=~".*substrate_rpc_calls_sta.*"}'
+    static_configs:
+      - targets: ['prometheus.ah-polkadot.rubynodes.io']
